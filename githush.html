@@ -1,0 +1,2345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HUSHH SOVEREIGNTY | Digital DNA Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --neon-cyan: #00f5ff;
+        --neon-purple: #b026ff;
+        --neon-blue: #0066ff;
+        --dark-bg: #0a0a0f;
+        --darker-bg: #050508;
+        --glass: rgba(255, 255, 255, 0.05);
+      }
+
+      body {
+        font-family: "Rajdhani", sans-serif;
+        background: var(--dark-bg);
+        color: #fff;
+        overflow-x: hidden;
+      }
+
+      .font-orbitron {
+        font-family: "Orbitron", sans-serif;
+      }
+
+      /* Intro Animation */
+      #intro-animation {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: var(--darker-bg);
+        z-index: 10000;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition:
+          opacity 0.8s ease,
+          visibility 0.8s ease;
+      }
+
+      #intro-animation.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .dna-container {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        perspective: 1000px;
+      }
+
+      .dna-helix {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        transform-style: preserve-3d;
+        animation: rotateDNA 8s linear infinite;
+      }
+
+      .dna-strand {
+        position: absolute;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          var(--neon-cyan),
+          var(--neon-purple)
+        );
+        left: 50%;
+        transform-origin: center;
+        border-radius: 2px;
+        box-shadow: 0 0 20px var(--neon-cyan);
+      }
+
+      .dna-base {
+        position: absolute;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          var(--neon-cyan),
+          var(--neon-purple)
+        );
+        left: 50%;
+        top: 50%;
+        transform-origin: left center;
+        box-shadow: 0 0 10px rgba(0, 245, 255, 0.5);
+      }
+
+      @keyframes rotateDNA {
+        0% {
+          transform: rotateY(0deg) rotateX(20deg);
+        }
+        100% {
+          transform: rotateY(360deg) rotateX(20deg);
+        }
+      }
+
+      .glitch-text {
+        font-size: 3rem;
+        font-weight: 900;
+        text-transform: uppercase;
+        position: relative;
+        text-shadow:
+          0.05em 0 0 var(--neon-cyan),
+          -0.05em -0.025em 0 var(--neon-purple);
+        animation: glitch 2s infinite;
+      }
+
+      @keyframes glitch {
+        0%,
+        100% {
+          text-shadow:
+            0.05em 0 0 var(--neon-cyan),
+            -0.05em -0.025em 0 var(--neon-purple);
+        }
+        25% {
+          text-shadow:
+            -0.05em -0.025em 0 var(--neon-cyan),
+            0.025em 0.025em 0 var(--neon-purple);
+        }
+        50% {
+          text-shadow:
+            0.025em 0.05em 0 var(--neon-cyan),
+            -0.05em -0.05em 0 var(--neon-purple);
+        }
+        75% {
+          text-shadow:
+            -0.05em -0.05em 0 var(--neon-cyan),
+            -0.025em -0.025em 0 var(--neon-purple);
+        }
+      }
+
+      .scan-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background: var(--neon-cyan);
+        box-shadow: 0 0 20px var(--neon-cyan);
+        animation: scan 3s ease-in-out infinite;
+      }
+
+      @keyframes scan {
+        0%,
+        100% {
+          top: 0;
+          opacity: 0;
+        }
+        50% {
+          top: 100%;
+          opacity: 1;
+        }
+      }
+
+      /* Background Effects */
+      .bg-particles {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        background: var(--neon-cyan);
+        border-radius: 50%;
+        opacity: 0.5;
+        animation: float 15s infinite;
+        box-shadow: 0 0 10px var(--neon-cyan);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        90% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .grid-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image:
+          linear-gradient(rgba(0, 245, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(0, 245, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      /* Glassmorphism */
+      .glass-panel {
+        background: var(--glass);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      }
+
+      .glass-panel:hover {
+        border-color: rgba(0, 245, 255, 0.3);
+        box-shadow: 0 8px 32px 0 rgba(0, 245, 255, 0.1);
+      }
+
+      /* Neon Buttons */
+      .neon-btn {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s;
+        border: 1px solid var(--neon-cyan);
+        background: transparent;
+        color: var(--neon-cyan);
+      }
+
+      .neon-btn:hover {
+        background: var(--neon-cyan);
+        color: var(--dark-bg);
+        box-shadow: 0 0 30px var(--neon-cyan);
+      }
+
+      .neon-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.4),
+          transparent
+        );
+        transition: 0.5s;
+      }
+
+      .neon-btn:hover::before {
+        left: 100%;
+      }
+
+      /* Form Inputs */
+      .cyber-input {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(0, 245, 255, 0.3);
+        color: #fff;
+        transition: all 0.3s;
+      }
+
+      .cyber-input:focus {
+        outline: none;
+        border-color: var(--neon-cyan);
+        box-shadow: 0 0 20px rgba(0, 245, 255, 0.3);
+      }
+
+      /* Verification Badge */
+      .verified-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        background: linear-gradient(135deg, #00d9ff, #00ff88);
+        color: #000;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.7);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(0, 217, 255, 0);
+        }
+      }
+
+      /* ID Card */
+      .id-card {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 245, 255, 0.1),
+          rgba(176, 38, 255, 0.1)
+        );
+        border: 2px solid transparent;
+        border-image: linear-gradient(
+            135deg,
+            var(--neon-cyan),
+            var(--neon-purple)
+          )
+          1;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .id-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: linear-gradient(
+          45deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transform: rotate(45deg);
+        animation: shine 3s infinite;
+      }
+
+      @keyframes shine {
+        0% {
+          transform: translateX(-100%) translateY(-100%) rotate(45deg);
+        }
+        100% {
+          transform: translateX(100%) translateY(100%) rotate(45deg);
+        }
+      }
+
+      /* Stock Ticker */
+      .ticker-wrap {
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.5);
+        border-top: 1px solid var(--neon-cyan);
+        border-bottom: 1px solid var(--neon-cyan);
+      }
+
+      .ticker {
+        display: inline-flex;
+        animation: ticker 30s linear infinite;
+        white-space: nowrap;
+      }
+
+      @keyframes ticker {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .ticker-item {
+        display: inline-flex;
+        align-items: center;
+        padding: 10px 30px;
+        border-right: 1px solid rgba(0, 245, 255, 0.2);
+      }
+
+      .stock-up {
+        color: #00ff88;
+      }
+      .stock-down {
+        color: #ff0044;
+      }
+
+      /* Chat Widget */
+      .chat-widget {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 1000;
+      }
+
+      .chat-toggle {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(
+          135deg,
+          var(--neon-cyan),
+          var(--neon-purple)
+        );
+        border: none;
+        cursor: pointer;
+        box-shadow: 0 0 30px rgba(0, 245, 255, 0.5);
+        transition: all 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
+
+      .chat-toggle:hover {
+        transform: scale(1.1);
+        box-shadow: 0 0 50px rgba(0, 245, 255, 0.8);
+      }
+
+      .chat-window {
+        position: absolute;
+        bottom: 80px;
+        right: 0;
+        width: 350px;
+        height: 500px;
+        background: var(--darker-bg);
+        border: 1px solid var(--neon-cyan);
+        border-radius: 20px;
+        overflow: hidden;
+        display: none;
+        flex-direction: column;
+        box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+      }
+
+      .chat-window.active {
+        display: flex;
+      }
+
+      .chat-header {
+        background: linear-gradient(
+          90deg,
+          var(--neon-cyan),
+          var(--neon-purple)
+        );
+        padding: 15px;
+        font-weight: 700;
+      }
+
+      .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 15px;
+      }
+
+      .chat-input-area {
+        padding: 15px;
+        border-top: 1px solid rgba(0, 245, 255, 0.2);
+        display: flex;
+        gap: 10px;
+      }
+
+      .message {
+        margin-bottom: 15px;
+        max-width: 80%;
+        padding: 10px 15px;
+        border-radius: 15px;
+        font-size: 0.9rem;
+      }
+
+      .message.user {
+        background: rgba(0, 245, 255, 0.2);
+        margin-left: auto;
+        border-bottom-right-radius: 5px;
+      }
+
+      .message.ai {
+        background: rgba(176, 38, 255, 0.2);
+        margin-right: auto;
+        border-bottom-left-radius: 5px;
+      }
+
+      /* Progress Steps */
+      .step-indicator {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      .step-indicator::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.1);
+        z-index: 0;
+      }
+
+      .step {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--darker-bg);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s;
+      }
+
+      .step.active {
+        border-color: var(--neon-cyan);
+        background: rgba(0, 245, 255, 0.2);
+        box-shadow: 0 0 20px var(--neon-cyan);
+      }
+
+      .step.completed {
+        border-color: #00ff88;
+        background: rgba(0, 255, 136, 0.2);
+      }
+
+      /* Holographic Effect */
+      .holographic {
+        background: linear-gradient(
+          135deg,
+          rgba(0, 245, 255, 0.1) 0%,
+          rgba(176, 38, 255, 0.1) 25%,
+          rgba(0, 102, 255, 0.1) 50%,
+          rgba(176, 38, 255, 0.1) 75%,
+          rgba(0, 245, 255, 0.1) 100%
+        );
+        background-size: 400% 400%;
+        animation: holographic 8s ease infinite;
+      }
+
+      @keyframes holographic {
+        0%,
+        100% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+      }
+
+      /* Comparison Cards */
+      .tech-card {
+        transition: all 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .tech-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--neon-cyan);
+        box-shadow: 0 10px 40px rgba(0, 245, 255, 0.2);
+      }
+
+      .tech-card.hushh {
+        border-color: var(--neon-cyan);
+        background: rgba(0, 245, 255, 0.05);
+      }
+
+      /* Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: var(--darker-bg);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: var(--neon-cyan);
+        border-radius: 4px;
+      }
+
+      /* Section Transitions */
+      .section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+      }
+
+      .section.active {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Stock Chart Container */
+      .chart-container {
+        position: relative;
+        height: 400px;
+        background: rgba(0, 0, 0, 0.3);
+        border-radius: 15px;
+        padding: 20px;
+        border: 1px solid rgba(0, 245, 255, 0.2);
+      }
+
+      /* Loading Animation */
+      .loading-ring {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border: 3px solid rgba(0, 245, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: var(--neon-cyan);
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Intro Animation -->
+    <div id="intro-animation">
+      <div class="dna-container">
+        <div class="dna-helix" id="dnaHelix"></div>
+      </div>
+      <div class="mt-8 text-center">
+        <h1 class="glitch-text font-orbitron mb-2">DIGITAL DNA</h1>
+        <p class="text-cyan-400 text-xl tracking-widest font-orbitron">
+          BY HUSHH
+        </p>
+        <div
+          class="scan-line mt-8"
+          style="position: relative; width: 200px"
+        ></div>
+      </div>
+      <div class="absolute bottom-10 text-gray-500 text-sm animate-pulse">
+        Initializing Secure Protocol...
+      </div>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="bg-particles" id="particles"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- Stock Ticker -->
+    <div class="ticker-wrap fixed top-0 w-full z-50">
+      <div class="ticker" id="stockTicker">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-8 left-0 w-full z-40 px-8 py-4">
+      <div
+        class="glass-panel rounded-full px-8 py-4 flex justify-between items-center max-w-7xl mx-auto"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center"
+          >
+            <i class="fas fa-fingerprint text-white"></i>
+          </div>
+          <span class="font-orbitron text-xl font-bold tracking-wider"
+            >HUSHH</span
+          >
+        </div>
+        <div class="hidden md:flex gap-8">
+          <button
+            onclick="showSection('sovereignty')"
+            class="nav-btn hover:text-cyan-400 transition"
+          >
+            SOVEREIGNTY
+          </button>
+          <button
+            onclick="showSection('dashboard')"
+            class="nav-btn hover:text-cyan-400 transition"
+          >
+            DASHBOARD
+          </button>
+          <button
+            onclick="showSection('stocks')"
+            class="nav-btn hover:text-cyan-400 transition"
+          >
+            MARKETS
+          </button>
+          <button
+            onclick="showSection('kai')"
+            class="nav-btn hover:text-cyan-400 transition"
+          >
+            KAI
+          </button>
+        </div>
+        <div
+          id="userStatus"
+          class="flex items-center gap-2 text-sm text-gray-400"
+        >
+          <span class="w-2 h-2 bg-gray-500 rounded-full"></span>
+          Guest Mode
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-32 pb-20 px-4 min-h-screen">
+      <!-- Hushh Sovereignty Section -->
+      <section id="sovereignty" class="section active max-w-6xl mx-auto">
+        <div class="text-center mb-12">
+          <h1
+            class="font-orbitron text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-cyan-400 to-purple-600 bg-clip-text text-transparent"
+          >
+            DATA SOVEREIGNTY
+          </h1>
+          <p class="text-gray-400 text-xl">
+            Your Identity. Your Control. Your Future.
+          </p>
+        </div>
+
+        <!-- Step Indicator -->
+        <div class="step-indicator max-w-2xl mx-auto mb-12">
+          <div class="step active" id="step1">1</div>
+          <div class="step" id="step2">2</div>
+          <div class="step" id="step3">3</div>
+          <div class="step" id="step4">4</div>
+        </div>
+
+        <!-- Step 1: Data Entry -->
+        <div
+          id="formStep1"
+          class="glass-panel rounded-3xl p-8 max-w-2xl mx-auto holographic"
+        >
+          <h2 class="font-orbitron text-2xl mb-6 text-cyan-400">
+            <i class="fas fa-user-plus mr-2"></i>Identity Registration
+          </h2>
+          <div class="grid md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Full Legal Name</label
+              >
+              <input
+                type="text"
+                id="fullName"
+                class="cyber-input w-full px-4 py-3 rounded-lg"
+                placeholder="Enter your name"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Date of Birth</label
+              >
+              <input
+                type="date"
+                id="dob"
+                class="cyber-input w-full px-4 py-3 rounded-lg"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Email Address</label
+              >
+              <input
+                type="email"
+                id="email"
+                class="cyber-input w-full px-4 py-3 rounded-lg"
+                placeholder="your@email.com"
+              />
+            </div>
+            <div>
+              <label class="block text-sm text-gray-400 mb-2"
+                >Phone Number</label
+              >
+              <input
+                type="tel"
+                id="phone"
+                class="cyber-input w-full px-4 py-3 rounded-lg"
+                placeholder="+1 (555) 000-0000"
+              />
+            </div>
+            <div class="md:col-span-2">
+              <label class="block text-sm text-gray-400 mb-2"
+                >Biometric Consent</label
+              >
+              <div
+                class="flex items-center gap-4 p-4 border border-cyan-500/30 rounded-lg bg-cyan-500/5"
+              >
+                <i class="fas fa-fingerprint text-3xl text-cyan-400"></i>
+                <div class="flex-1">
+                  <p class="text-sm text-gray-300">
+                    I consent to secure biometric hashing for my Digital DNA ID
+                  </p>
+                </div>
+                <input
+                  type="checkbox"
+                  id="biometricConsent"
+                  class="w-5 h-5 accent-cyan-400"
+                />
+              </div>
+            </div>
+          </div>
+          <button
+            onclick="nextStep(1)"
+            class="neon-btn w-full mt-8 py-4 rounded-lg font-orbitron font-bold text-lg"
+          >
+            GENERATE DIGITAL DNA <i class="fas fa-dna ml-2"></i>
+          </button>
+        </div>
+
+        <!-- Step 2: Verification -->
+        <div
+          id="formStep2"
+          class="glass-panel rounded-3xl p-8 max-w-2xl mx-auto hidden holographic"
+        >
+          <h2 class="font-orbitron text-2xl mb-6 text-purple-400">
+            <i class="fas fa-shield-alt mr-2"></i>Identity Verification
+          </h2>
+          <div class="space-y-6">
+            <div class="border border-cyan-500/30 rounded-lg p-6 bg-cyan-500/5">
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-cyan-400 font-semibold">Document Upload</span>
+                <span class="verified-badge" id="docBadge" style="display: none"
+                  ><i class="fas fa-check"></i> VERIFIED</span
+                >
+              </div>
+              <div
+                class="border-2 border-dashed border-cyan-500/50 rounded-lg p-8 text-center cursor-pointer hover:bg-cyan-500/10 transition"
+                onclick="simulateVerification('doc')"
+              >
+                <i
+                  class="fas fa-cloud-upload-alt text-4xl text-cyan-400 mb-2"
+                ></i>
+                <p class="text-gray-400">Click to upload Government ID</p>
+              </div>
+            </div>
+
+            <div
+              class="border border-purple-500/30 rounded-lg p-6 bg-purple-500/5"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-purple-400 font-semibold"
+                  >Liveness Check</span
+                >
+                <span
+                  class="verified-badge"
+                  id="faceBadge"
+                  style="
+                    display: none;
+                    background: linear-gradient(135deg, #b026ff, #ff00ff);
+                  "
+                  ><i class="fas fa-check"></i> VERIFIED</span
+                >
+              </div>
+              <div
+                class="border-2 border-dashed border-purple-500/50 rounded-lg p-8 text-center cursor-pointer hover:bg-purple-500/10 transition"
+                onclick="simulateVerification('face')"
+              >
+                <i class="fas fa-camera text-4xl text-purple-400 mb-2"></i>
+                <p class="text-gray-400">Click to start facial recognition</p>
+              </div>
+            </div>
+
+            <div
+              class="border border-green-500/30 rounded-lg p-6 bg-green-500/5"
+            >
+              <div class="flex items-center justify-between mb-4">
+                <span class="text-green-400 font-semibold"
+                  >Blockchain Attestation</span
+                >
+                <span
+                  class="verified-badge"
+                  id="chainBadge"
+                  style="
+                    display: none;
+                    background: linear-gradient(135deg, #00ff88, #00d9ff);
+                  "
+                  ><i class="fas fa-link"></i> ON-CHAIN</span
+                >
+              </div>
+              <div class="flex items-center gap-4 p-4 bg-black/30 rounded-lg">
+                <div class="loading-ring" id="chainLoader"></div>
+                <span class="text-sm text-gray-400" id="chainStatus"
+                  >Waiting for verification completion...</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="flex gap-4 mt-8">
+            <button
+              onclick="prevStep(2)"
+              class="flex-1 py-4 rounded-lg border border-gray-600 hover:border-gray-400 transition"
+            >
+              BACK
+            </button>
+            <button
+              onclick="nextStep(2)"
+              id="verifyBtn"
+              class="flex-1 neon-btn py-4 rounded-lg font-orbitron font-bold opacity-50 cursor-not-allowed"
+              disabled
+            >
+              PROCEED <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Step 3: ID Generation -->
+        <div
+          id="formStep3"
+          class="glass-panel rounded-3xl p-8 max-w-2xl mx-auto hidden text-center"
+        >
+          <h2 class="font-orbitron text-2xl mb-6 text-cyan-400">
+            Generating Your Hushh ID
+          </h2>
+          <div class="relative w-48 h-48 mx-auto mb-8">
+            <div
+              class="absolute inset-0 rounded-full border-4 border-cyan-400/20 animate-ping"
+            ></div>
+            <div
+              class="absolute inset-4 rounded-full border-4 border-purple-400/40 animate-pulse"
+            ></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <i
+                class="fas fa-fingerprint text-6xl text-cyan-400 animate-pulse"
+              ></i>
+            </div>
+          </div>
+          <div class="space-y-2 mb-8">
+            <p class="text-cyan-400 font-mono" id="hashLine1">
+              Initializing cryptographic hash...
+            </p>
+            <p class="text-purple-400 font-mono text-sm" id="hashLine2"></p>
+            <p class="text-gray-500 font-mono text-xs" id="hashLine3"></p>
+          </div>
+          <div class="w-full bg-gray-800 rounded-full h-2 mb-8 overflow-hidden">
+            <div
+              class="h-full bg-gradient-to-r from-cyan-400 to-purple-600 transition-all duration-300"
+              id="progressBar"
+              style="width: 0%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Step 4: ID Card Display -->
+        <div id="formStep4" class="hidden max-w-4xl mx-auto">
+          <div class="id-card rounded-3xl p-8 mb-8">
+            <div class="flex justify-between items-start mb-6">
+              <div class="flex items-center gap-4">
+                <div
+                  class="w-16 h-16 rounded-full bg-gradient-to-br from-cyan-400 to-purple-600 flex items-center justify-center"
+                >
+                  <i class="fas fa-fingerprint text-2xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-orbitron text-2xl font-bold">
+                    HUSHH SOVEREIGN ID
+                  </h3>
+                  <p class="text-cyan-400 text-sm">
+                    Level 1 Citizen • Genesis Epoch
+                  </p>
+                </div>
+              </div>
+              <div class="verified-badge text-lg">
+                <i class="fas fa-shield-alt"></i> VERIFIED
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div>
+                <p class="text-gray-400 text-sm mb-1">Unique Identifier</p>
+                <p
+                  class="font-mono text-2xl text-cyan-400 break-all"
+                  id="displayHushhId"
+                >
+                  HUSHH-XXXX-XXXX-XXXX
+                </p>
+                <div
+                  class="mt-4 p-4 bg-black/40 rounded-lg border border-cyan-500/30"
+                >
+                  <div
+                    id="qrcode"
+                    class="w-32 h-32 mx-auto bg-white rounded-lg flex items-center justify-center text-black font-bold text-xs text-center p-2"
+                  >
+                    QR CODE<br />PLACEHOLDER<br />[HUSHH ID]
+                  </div>
+                </div>
+              </div>
+              <div class="space-y-4">
+                <div class="flex justify-between border-b border-gray-700 pb-2">
+                  <span class="text-gray-400">Name</span>
+                  <span class="text-white font-semibold" id="displayName"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between border-b border-gray-700 pb-2">
+                  <span class="text-gray-400">Date of Birth</span>
+                  <span class="text-white font-semibold" id="displayDob"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between border-b border-gray-700 pb-2">
+                  <span class="text-gray-400">Issue Date</span>
+                  <span class="text-white font-semibold" id="displayIssue"
+                    >-</span
+                  >
+                </div>
+                <div class="flex justify-between border-b border-gray-700 pb-2">
+                  <span class="text-gray-400">Status</span>
+                  <span class="text-green-400 font-semibold"
+                    ><i class="fas fa-check-circle"></i> Active</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="mt-6 pt-6 border-t border-gray-700 flex justify-between items-center"
+            >
+              <p class="text-xs text-gray-500 font-mono">
+                Secured by Hushh Protocol v2.0 • SHA-256 Encrypted
+              </p>
+              <button
+                onclick="downloadID()"
+                class="neon-btn px-6 py-2 rounded-lg text-sm"
+              >
+                <i class="fas fa-download mr-2"></i>DOWNLOAD
+              </button>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 text-center">
+            <p class="text-gray-400 mb-4">
+              Access your dashboard with your Hushh ID
+            </p>
+            <button
+              onclick="showSection('dashboard')"
+              class="neon-btn px-12 py-4 rounded-lg font-orbitron font-bold text-lg"
+            >
+              ENTER DASHBOARD <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section max-w-7xl mx-auto">
+        <div class="flex justify-between items-center mb-8">
+          <div>
+            <h2 class="font-orbitron text-4xl font-bold text-cyan-400">
+              COMMAND CENTER
+            </h2>
+            <p class="text-gray-400">
+              Welcome back, <span id="dashboardName">Sovereign</span>
+            </p>
+          </div>
+          <div
+            class="glass-panel rounded-full px-6 py-3 flex items-center gap-3"
+          >
+            <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+            <span class="font-mono text-cyan-400" id="dashboardId"
+              >ID: Not Connected</span
+            >
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 mb-8">
+          <div class="glass-panel rounded-2xl p-6 border-l-4 border-cyan-400">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-gray-400 text-sm">Data Vault</p>
+                <h3 class="text-2xl font-bold">Encrypted</h3>
+              </div>
+              <i class="fas fa-lock text-cyan-400 text-2xl"></i>
+            </div>
+            <div class="w-full bg-gray-800 rounded-full h-2">
+              <div
+                class="h-full bg-cyan-400 rounded-full"
+                style="width: 100%"
+              ></div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border-l-4 border-purple-400">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-gray-400 text-sm">Consent Transactions</p>
+                <h3 class="text-2xl font-bold">247</h3>
+              </div>
+              <i class="fas fa-exchange-alt text-purple-400 text-2xl"></i>
+            </div>
+            <p class="text-green-400 text-sm">
+              <i class="fas fa-arrow-up"></i> +12 this week
+            </p>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6 border-l-4 border-green-400">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <p class="text-gray-400 text-sm">Data Value</p>
+                <h3 class="text-2xl font-bold">$1,247.00</h3>
+              </div>
+              <i class="fas fa-coins text-green-400 text-2xl"></i>
+            </div>
+            <p class="text-green-400 text-sm">
+              <i class="fas fa-arrow-up"></i> +$89 this month
+            </p>
+          </div>
+        </div>
+
+        <!-- ID Lookup -->
+        <div class="glass-panel rounded-2xl p-6 mb-8">
+          <h3 class="font-orbitron text-xl mb-4 text-cyan-400">
+            <i class="fas fa-search mr-2"></i>Hushh ID Lookup
+          </h3>
+          <div class="flex gap-4 mb-6">
+            <input
+              type="text"
+              id="lookupId"
+              class="cyber-input flex-1 px-4 py-3 rounded-lg font-mono"
+              placeholder="Enter Hushh ID (e.g., HUSHH-XXXX-XXXX-XXXX)"
+            />
+            <button
+              onclick="lookupId()"
+              class="neon-btn px-8 py-3 rounded-lg font-bold"
+            >
+              <i class="fas fa-search mr-2"></i>VERIFY
+            </button>
+          </div>
+          <div
+            id="lookupResult"
+            class="hidden border border-cyan-500/30 rounded-lg p-6 bg-cyan-500/5"
+          >
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="font-orbitron text-xl mb-4 text-purple-400">
+              Recent Activity
+            </h3>
+            <div class="space-y-4" id="activityLog">
+              <div class="flex items-center gap-4 p-3 bg-black/30 rounded-lg">
+                <div
+                  class="w-10 h-10 rounded-full bg-cyan-400/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-fingerprint text-cyan-400"></i>
+                </div>
+                <div class="flex-1">
+                  <p class="font-semibold">Identity Verified</p>
+                  <p class="text-sm text-gray-400">Biometric check passed</p>
+                </div>
+                <span class="text-xs text-gray-500">2m ago</span>
+              </div>
+              <div class="flex items-center gap-4 p-3 bg-black/30 rounded-lg">
+                <div
+                  class="w-10 h-10 rounded-full bg-purple-400/20 flex items-center justify-center"
+                >
+                  <i class="fas fa-database text-purple-400"></i>
+                </div>
+                <div class="flex-1">
+                  <p class="font-semibold">Data Sync</p>
+                  <p class="text-sm text-gray-400">
+                    Encrypted backup completed
+                  </p>
+                </div>
+                <span class="text-xs text-gray-500">1h ago</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-6">
+            <h3 class="font-orbitron text-xl mb-4 text-green-400">
+              Consent Management
+            </h3>
+            <div class="space-y-3">
+              <div
+                class="flex items-center justify-between p-3 border border-gray-700 rounded-lg"
+              >
+                <div class="flex items-center gap-3">
+                  <i class="fas fa-hospital text-cyan-400"></i>
+                  <span>Healthcare Data</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" checked class="sr-only peer" />
+                  <div
+                    class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-400"
+                  ></div>
+                </label>
+              </div>
+              <div
+                class="flex items-center justify-between p-3 border border-gray-700 rounded-lg"
+              >
+                <div class="flex items-center gap-3">
+                  <i class="fas fa-shopping-cart text-purple-400"></i>
+                  <span>Shopping Preferences</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" checked class="sr-only peer" />
+                  <div
+                    class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-400"
+                  ></div>
+                </label>
+              </div>
+              <div
+                class="flex items-center justify-between p-3 border border-gray-700 rounded-lg"
+              >
+                <div class="flex items-center gap-3">
+                  <i class="fas fa-chart-line text-green-400"></i>
+                  <span>Financial Insights</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                  <input type="checkbox" class="sr-only peer" />
+                  <div
+                    class="w-11 h-6 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-green-400"
+                  ></div>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stock Market Section -->
+      <section id="stocks" class="section max-w-7xl mx-auto">
+        <div class="text-center mb-8">
+          <h2
+            class="font-orbitron text-4xl font-bold mb-2 bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent"
+          >
+            MARKET INTELLIGENCE
+          </h2>
+          <p class="text-gray-400">Real-time Market Data & Analytics</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 mb-6">
+          <div class="flex flex-wrap gap-4 mb-6">
+            <button
+              onclick="selectStock('AAPL')"
+              class="stock-btn neon-btn px-6 py-2 rounded-lg active"
+              data-stock="AAPL"
+            >
+              AAPL
+            </button>
+            <button
+              onclick="selectStock('GOOGL')"
+              class="stock-btn px-6 py-2 rounded-lg border border-gray-600 hover:border-cyan-400 transition"
+              data-stock="GOOGL"
+            >
+              GOOGL
+            </button>
+            <button
+              onclick="selectStock('MSFT')"
+              class="stock-btn px-6 py-2 rounded-lg border border-gray-600 hover:border-cyan-400 transition"
+              data-stock="MSFT"
+            >
+              MSFT
+            </button>
+            <button
+              onclick="selectStock('TSLA')"
+              class="stock-btn px-6 py-2 rounded-lg border border-gray-600 hover:border-cyan-400 transition"
+              data-stock="TSLA"
+            >
+              TSLA
+            </button>
+            <button
+              onclick="selectStock('NVDA')"
+              class="stock-btn px-6 py-2 rounded-lg border border-gray-600 hover:border-cyan-400 transition"
+              data-stock="NVDA"
+            >
+              NVDA
+            </button>
+            <button
+              onclick="selectStock('HUSH')"
+              class="stock-btn px-6 py-2 rounded-lg border border-cyan-400 text-cyan-400"
+              data-stock="HUSH"
+            >
+              HUSHH
+            </button>
+          </div>
+
+          <div class="grid md:grid-cols-4 gap-4 mb-6">
+            <div class="glass-panel rounded-xl p-4 text-center">
+              <p class="text-gray-400 text-sm">Current Price</p>
+              <p class="text-2xl font-bold text-white" id="currentPrice">
+                $182.50
+              </p>
+              <p class="text-green-400 text-sm" id="priceChange">
+                +2.34 (1.30%)
+              </p>
+            </div>
+            <div class="glass-panel rounded-xl p-4 text-center">
+              <p class="text-gray-400 text-sm">Day High</p>
+              <p class="text-2xl font-bold text-white" id="dayHigh">$184.20</p>
+            </div>
+            <div class="glass-panel rounded-xl p-4 text-center">
+              <p class="text-gray-400 text-sm">Day Low</p>
+              <p class="text-2xl font-bold text-white" id="dayLow">$180.15</p>
+            </div>
+            <div class="glass-panel rounded-xl p-4 text-center">
+              <p class="text-gray-400 text-sm">Volume</p>
+              <p class="text-2xl font-bold text-white" id="volume">45.2M</p>
+            </div>
+          </div>
+
+          <div class="chart-container mb-6">
+            <canvas id="stockChart"></canvas>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="glass-panel rounded-xl p-6">
+              <h4 class="font-orbitron text-lg mb-4 text-cyan-400">
+                Historical Performance
+              </h4>
+              <div class="space-y-3" id="historyList">
+                <div
+                  class="flex justify-between items-center p-3 bg-black/30 rounded-lg"
+                >
+                  <span>52 Week High</span>
+                  <span class="text-green-400 font-bold" id="weekHigh"
+                    >$198.23</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center p-3 bg-black/30 rounded-lg"
+                >
+                  <span>52 Week Low</span>
+                  <span class="text-red-400 font-bold" id="weekLow"
+                    >$164.08</span
+                  >
+                </div>
+                <div
+                  class="flex justify-between items-center p-3 bg-black/30 rounded-lg"
+                >
+                  <span>Market Cap</span>
+                  <span class="font-bold" id="marketCap">$2.8T</span>
+                </div>
+                <div
+                  class="flex justify-between items-center p-3 bg-black/30 rounded-lg"
+                >
+                  <span>P/E Ratio</span>
+                  <span class="font-bold" id="peRatio">28.5</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-panel rounded-xl p-6">
+              <h4 class="font-orbitron text-lg mb-4 text-purple-400">
+                Compare with Market
+              </h4>
+              <div class="space-y-3" id="comparisonList">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- KAI Section -->
+      <section id="kai" class="section max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+          <h2
+            class="font-orbitron text-5xl font-bold mb-4 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent"
+          >
+            KAI INTELLIGENCE
+          </h2>
+          <p class="text-gray-400 text-xl">
+            Knowledge AI • Technology Comparison & Insights
+          </p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 mb-12">
+          <!-- Hushh Technologies -->
+          <div
+            class="tech-card hushh glass-panel rounded-2xl p-6 relative overflow-hidden"
+          >
+            <div
+              class="absolute top-0 right-0 w-32 h-32 bg-cyan-400/10 rounded-full blur-3xl"
+            ></div>
+            <div class="flex items-center gap-4 mb-6">
+              <div
+                class="w-14 h-14 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center"
+              >
+                <i class="fas fa-fingerprint text-2xl"></i>
+              </div>
+              <div>
+                <h3 class="font-orbitron text-xl font-bold">
+                  Hushh Technologies
+                </h3>
+                <p class="text-cyan-400 text-sm">Data Sovereignty</p>
+              </div>
+            </div>
+            <div class="space-y-3 mb-6">
+              <div class="flex items-center gap-2 text-sm">
+                <i class="fas fa-check-circle text-cyan-400"></i>
+                <span>Digital DNA Identity</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <i class="fas fa-check-circle text-cyan-400"></i>
+                <span>Consent-First Architecture</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <i class="fas fa-check-circle text-cyan-400"></i>
+                <span>Personal AI Agents</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <i class="fas fa-check-circle text-cyan-400"></i>
+                <span>Private Data Vaults</span>
+              </div>
+              <div class="flex items-center gap-2 text-sm">
+                <i class="fas fa-check-circle text-cyan-400"></i>
+                <span>Blockchain Attestation</span>
+              </div>
+            </div>
+            <div class="border-t border-cyan-400/30 pt-4">
+              <div class="flex justify-between items-center mb-2">
+                <span class="text-sm text-gray-400">Innovation Index</span>
+                <span class="text-cyan-400 font-bold">9.8/10</span>
+              </div>
+              <div class="w-full bg-gray-800 rounded-full h-2">
+                <div
+                  class="h-full bg-cyan-400 rounded-full"
+                  style="width: 98%"
+                ></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Other MNCs Comparison -->
+          <div class="lg:col-span-2 grid md:grid-cols-2 gap-4">
+            <div class="tech-card glass-panel rounded-2xl p-6">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center"
+                >
+                  <i class="fab fa-google text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">Google</h4>
+                  <p class="text-xs text-gray-400">Data Aggregation</p>
+                </div>
+              </div>
+              <p class="text-sm text-gray-400 mb-3">
+                Cloud AI & Big Data Analytics
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded"
+                  >TensorFlow</span
+                >
+                <span
+                  class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded"
+                  >BERT</span
+                >
+                <span
+                  class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded"
+                  >TPU</span
+                >
+              </div>
+            </div>
+
+            <div class="tech-card glass-panel rounded-2xl p-6">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-orange-600 flex items-center justify-center"
+                >
+                  <i class="fab fa-aws text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">Amazon AWS</h4>
+                  <p class="text-xs text-gray-400">Cloud Infrastructure</p>
+                </div>
+              </div>
+              <p class="text-sm text-gray-400 mb-3">
+                Enterprise Cloud Solutions
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded"
+                  >SageMaker</span
+                >
+                <span
+                  class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded"
+                  >Lambda</span
+                >
+                <span
+                  class="px-2 py-1 bg-orange-500/20 text-orange-400 text-xs rounded"
+                  >EC2</span
+                >
+              </div>
+            </div>
+
+            <div class="tech-card glass-panel rounded-2xl p-6">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-blue-800 flex items-center justify-center"
+                >
+                  <i class="fab fa-microsoft text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">Microsoft</h4>
+                  <p class="text-xs text-gray-400">Enterprise AI</p>
+                </div>
+              </div>
+              <p class="text-sm text-gray-400 mb-3">
+                Copilot & Azure AI Services
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded"
+                  >OpenAI GPT</span
+                >
+                <span
+                  class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded"
+                  >Copilot</span
+                >
+                <span
+                  class="px-2 py-1 bg-blue-500/20 text-blue-400 text-xs rounded"
+                  >Azure ML</span
+                >
+              </div>
+            </div>
+
+            <div class="tech-card glass-panel rounded-2xl p-6">
+              <div class="flex items-center gap-4 mb-4">
+                <div
+                  class="w-12 h-12 rounded-xl bg-green-600 flex items-center justify-center"
+                >
+                  <i class="fab fa-nvidia text-xl"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold">NVIDIA</h4>
+                  <p class="text-xs text-gray-400">AI Hardware</p>
+                </div>
+              </div>
+              <p class="text-sm text-gray-400 mb-3">
+                GPU Accelerated Computing
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <span
+                  class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded"
+                  >CUDA</span
+                >
+                <span
+                  class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded"
+                  >Omniverse</span
+                >
+                <span
+                  class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded"
+                  >DGX</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KAI Chat Interface -->
+        <div class="glass-panel rounded-2xl p-6 border-2 border-purple-500/30">
+          <div class="flex items-center gap-4 mb-6">
+            <div
+              class="w-16 h-16 rounded-full bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center animate-pulse"
+            >
+              <i class="fas fa-robot text-2xl"></i>
+            </div>
+            <div>
+              <h3 class="font-orbitron text-2xl font-bold text-purple-400">
+                Ask KAI
+              </h3>
+              <p class="text-gray-400">
+                Your Technology Intelligence Assistant
+              </p>
+            </div>
+          </div>
+
+          <div
+            class="bg-black/40 rounded-xl p-4 h-64 overflow-y-auto mb-4 space-y-3"
+            id="kaiChat"
+          >
+            <div class="message ai">
+              <p class="font-semibold text-purple-400 mb-1">KAI</p>
+              <p>
+                Hello! I'm KAI, your Knowledge AI assistant. I can help you
+                compare Hushh Technologies with other MNCs, explain our unique
+                Digital DNA technology, or provide insights on data sovereignty.
+                What would you like to know?
+              </p>
+            </div>
+          </div>
+
+          <div class="flex gap-3">
+            <input
+              type="text"
+              id="kaiInput"
+              class="cyber-input flex-1 px-4 py-3 rounded-lg"
+              placeholder="Ask about Hushh tech, comparisons, or industry insights..."
+              onkeypress="if (event.key === 'Enter') sendKaiMessage();"
+            />
+            <button
+              onclick="sendKaiMessage()"
+              class="neon-btn px-6 py-3 rounded-lg"
+            >
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-2 mt-4">
+            <button
+              onclick="quickAsk('What makes Hushh different from Google?')"
+              class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm hover:bg-purple-500/30 transition"
+            >
+              vs Google?
+            </button>
+            <button
+              onclick="quickAsk('Explain Digital DNA technology')"
+              class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm hover:bg-purple-500/30 transition"
+            >
+              Digital DNA?
+            </button>
+            <button
+              onclick="quickAsk('How does consent architecture work?')"
+              class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm hover:bg-purple-500/30 transition"
+            >
+              Consent Architecture?
+            </button>
+            <button
+              onclick="quickAsk('Compare with traditional identity systems')"
+              class="px-3 py-1 bg-purple-500/20 text-purple-400 rounded-full text-sm hover:bg-purple-500/30 transition"
+            >
+              vs Traditional ID?
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Global AI Chat Widget -->
+    <div class="chat-widget">
+      <div class="chat-window" id="chatWindow">
+        <div class="chat-header flex justify-between items-center">
+          <span class="font-orbitron"
+            ><i class="fas fa-robot mr-2"></i>HUSHH ASSISTANT</span
+          >
+          <button onclick="toggleChat()" class="text-white hover:text-gray-300">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai">
+            <p>
+              Welcome to Hushh Sovereignty. I'm your AI assistant. How can I
+              help you with your Digital ID, market data, or technology
+              questions today?
+            </p>
+          </div>
+        </div>
+        <div class="chat-input-area">
+          <input
+            type="text"
+            id="chatInput"
+            class="cyber-input flex-1 px-3 py-2 rounded-lg text-sm"
+            placeholder="Type your message..."
+            onkeypress="if (event.key === 'Enter') sendGlobalMessage();"
+          />
+          <button
+            onclick="sendGlobalMessage()"
+            class="neon-btn px-4 py-2 rounded-lg"
+          >
+            <i class="fas fa-send"></i>
+          </button>
+        </div>
+      </div>
+      <button onclick="toggleChat()" class="chat-toggle">
+        <i class="fas fa-comments text-white"></i>
+      </button>
+    </div>
+
+    <script>
+      // Global State
+      let currentStep = 1;
+      let userData = {};
+      let hushhId = null;
+      let stockChart = null;
+      let verifiedSteps = { doc: false, face: false, chain: false };
+      let db = {}; // Simulated database
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", () => {
+        createParticles();
+        createDNA();
+        startIntro();
+        initStockTicker();
+        initStockChart();
+      });
+
+      // Intro Animation
+      function createDNA() {
+        const helix = document.getElementById("dnaHelix");
+        const strands = 20;
+        for (let i = 0; i < strands; i++) {
+          const angle = (i / strands) * 360;
+          const y = (i / strands) * 100;
+
+          const strand1 = document.createElement("div");
+          strand1.className = "dna-strand";
+          strand1.style.transform = `rotateY(${angle}deg) translateZ(50px)`;
+          strand1.style.top = `${y}%`;
+          strand1.style.height = "10px";
+
+          const strand2 = document.createElement("div");
+          strand2.className = "dna-strand";
+          strand2.style.transform = `rotateY(${angle + 180}deg) translateZ(50px)`;
+          strand2.style.top = `${y}%`;
+          strand2.style.height = "10px";
+
+          if (i % 2 === 0) {
+            const base = document.createElement("div");
+            base.className = "dna-base";
+            base.style.transform = `rotateY(${angle}deg) translateZ(25px) rotateX(90deg)`;
+            base.style.top = `${y + 2}%`;
+            helix.appendChild(base);
+          }
+
+          helix.appendChild(strand1);
+          helix.appendChild(strand2);
+        }
+      }
+
+      function startIntro() {
+        setTimeout(() => {
+          document.getElementById("intro-animation").classList.add("hidden");
+        }, 4000);
+      }
+
+      // Background Particles
+      function createParticles() {
+        const container = document.getElementById("particles");
+        for (let i = 0; i < 50; i++) {
+          const particle = document.createElement("div");
+          particle.className = "particle";
+          particle.style.left = Math.random() * 100 + "%";
+          particle.style.animationDelay = Math.random() * 15 + "s";
+          particle.style.animationDuration = 15 + Math.random() * 10 + "s";
+          container.appendChild(particle);
+        }
+      }
+
+      // Navigation
+      function showSection(sectionId) {
+        document
+          .querySelectorAll(".section")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById(sectionId).classList.add("active");
+
+        if (sectionId === "dashboard" && hushhId) {
+          document.getElementById("dashboardId").textContent = "ID: " + hushhId;
+          document.getElementById("dashboardName").textContent =
+            userData.fullName || "Sovereign";
+          document.getElementById("userStatus").innerHTML =
+            '<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Verified';
+        }
+      }
+
+      // Form Steps
+      function nextStep(step) {
+        if (step === 1) {
+          // Validate and collect data
+          userData.fullName = document.getElementById("fullName").value;
+          userData.dob = document.getElementById("dob").value;
+          userData.email = document.getElementById("email").value;
+          userData.phone = document.getElementById("phone").value;
+
+          if (
+            !userData.fullName ||
+            !userData.dob ||
+            !userData.email ||
+            !document.getElementById("biometricConsent").checked
+          ) {
+            alert("Please fill all fields and consent to biometric processing");
+            return;
+          }
+        }
+
+        if (step === 2) {
+          if (!verifiedSteps.doc || !verifiedSteps.face) {
+            alert("Please complete all verifications");
+            return;
+          }
+        }
+
+        if (step === 2 && verifiedSteps.doc && verifiedSteps.face) {
+          // Generate ID
+          generateHushhId();
+          return;
+        }
+
+        // Hide current, show next
+        document.getElementById(`formStep${step}`).classList.add("hidden");
+        document.getElementById(`step${step}`).classList.remove("active");
+        document.getElementById(`step${step}`).classList.add("completed");
+
+        currentStep = step + 1;
+        document
+          .getElementById(`formStep${currentStep}`)
+          .classList.remove("hidden");
+        document.getElementById(`step${currentStep}`).classList.add("active");
+      }
+
+      function prevStep(step) {
+        document.getElementById(`formStep${step}`).classList.add("hidden");
+        document.getElementById(`step${step}`).classList.remove("active");
+
+        currentStep = step - 1;
+        document
+          .getElementById(`formStep${currentStep}`)
+          .classList.remove("hidden");
+        document.getElementById(`step${currentStep}`).classList.add("active");
+        document
+          .getElementById(`step${currentStep}`)
+          .classList.remove("completed");
+      }
+
+      // Verification Simulation
+      function simulateVerification(type) {
+        if (type === "doc") {
+          document.getElementById("docBadge").style.display = "inline-flex";
+          verifiedSteps.doc = true;
+        } else if (type === "face") {
+          document.getElementById("faceBadge").style.display = "inline-flex";
+          verifiedSteps.face = true;
+        }
+
+        if (verifiedSteps.doc && verifiedSteps.face) {
+          document.getElementById("chainLoader").style.display = "inline-block";
+          document.getElementById("chainStatus").textContent =
+            "Writing to blockchain...";
+
+          setTimeout(() => {
+            document.getElementById("chainBadge").style.display = "inline-flex";
+            document.getElementById("chainLoader").style.display = "none";
+            document.getElementById("chainStatus").textContent =
+              "Verified on Hushh Chain";
+            verifiedSteps.chain = true;
+
+            const btn = document.getElementById("verifyBtn");
+            btn.disabled = false;
+            btn.classList.remove("opacity-50", "cursor-not-allowed");
+          }, 2000);
+        }
+      }
+
+      // Generate Unique ID
+      function generateHushhId() {
+        document.getElementById("formStep2").classList.add("hidden");
+        document.getElementById("formStep3").classList.remove("hidden");
+        document.getElementById("step2").classList.remove("active");
+        document.getElementById("step2").classList.add("completed");
+        document.getElementById("step3").classList.add("active");
+
+        // Simulate hash generation
+        const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+        let hash = "";
+        for (let i = 0; i < 32; i++)
+          hash += chars[Math.floor(Math.random() * chars.length)];
+
+        let progress = 0;
+        const interval = setInterval(() => {
+          progress += Math.random() * 15;
+          if (progress > 100) progress = 100;
+          document.getElementById("progressBar").style.width = progress + "%";
+
+          // Update hash lines
+          document.getElementById("hashLine2").textContent =
+            "0x" + hash.substring(0, 16) + "...";
+          document.getElementById("hashLine3").textContent =
+            "Entropy: " +
+            (Math.random() * 100).toFixed(2) +
+            "% | Blocks: " +
+            Math.floor(Math.random() * 1000);
+
+          if (progress >= 100) {
+            clearInterval(interval);
+            setTimeout(showFinalId, 500);
+          }
+        }, 200);
+      }
+
+      function showFinalId() {
+        document.getElementById("formStep3").classList.add("hidden");
+        document.getElementById("formStep4").classList.remove("hidden");
+        document.getElementById("step3").classList.remove("active");
+        document.getElementById("step3").classList.add("completed");
+        document.getElementById("step4").classList.add("active");
+
+        // Generate unique Hushh ID
+        const segments = 4;
+        let id = "HUSHH";
+        for (let i = 0; i < segments; i++) {
+          id += "-" + Math.random().toString(36).substring(2, 6).toUpperCase();
+        }
+        hushhId = id;
+
+        // Store in database
+        db[hushhId] = {
+          ...userData,
+          issueDate: new Date().toLocaleDateString(),
+          status: "Active",
+          tier: "Genesis",
+        };
+
+        // Update display
+        document.getElementById("displayHushhId").textContent = hushhId;
+        document.getElementById("displayName").textContent = userData.fullName;
+        document.getElementById("displayDob").textContent = userData.dob;
+        document.getElementById("displayIssue").textContent =
+          db[hushhId].issueDate;
+      }
+
+      function downloadID() {
+        alert("Hushh ID Card downloaded securely to your device!");
+      }
+
+      // ID Lookup
+      function lookupId() {
+        const lookupId = document.getElementById("lookupId").value.trim();
+        const resultDiv = document.getElementById("lookupResult");
+
+        if (db[lookupId]) {
+          const data = db[lookupId];
+          resultDiv.innerHTML = `
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-400/20 flex items-center justify-center">
+                            <i class="fas fa-check-circle text-green-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-lg">Identity Verified</h4>
+                            <p class="text-green-400 text-sm">Valid Hushh Sovereign ID</p>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div>
+                            <p class="text-gray-400">Name</p>
+                            <p class="font-semibold">${data.fullName}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400">Status</p>
+                            <p class="text-green-400 font-semibold">${data.status}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400">Tier</p>
+                            <p class="font-semibold text-cyan-400">${data.tier}</p>
+                        </div>
+                        <div>
+                            <p class="text-gray-400">Issued</p>
+                            <p class="font-semibold">${data.issueDate}</p>
+                        </div>
+                    </div>
+                `;
+          resultDiv.classList.remove("hidden");
+        } else {
+          resultDiv.innerHTML = `
+                    <div class="flex items-center gap-4 text-red-400">
+                        <i class="fas fa-times-circle text-2xl"></i>
+                        <div>
+                            <h4 class="font-bold">ID Not Found</h4>
+                            <p class="text-sm">The provided Hushh ID does not exist in our registry</p>
+                        </div>
+                    </div>
+                `;
+          resultDiv.classList.remove("hidden");
+        }
+      }
+
+      // Stock Market Functions
+      function initStockTicker() {
+        const stocks = [
+          { sym: "HUSH", price: 142.5, change: 5.23 },
+          { sym: "AAPL", price: 182.5, change: 1.3 },
+          { sym: "GOOGL", price: 142.3, change: -0.45 },
+          { sym: "MSFT", price: 378.9, change: 2.15 },
+          { sym: "TSLA", price: 245.6, change: -2.3 },
+          { sym: "NVDA", price: 875.3, change: 3.45 },
+          { sym: "META", price: 505.2, change: 1.85 },
+          { sym: "AMZN", price: 178.9, change: 0.95 },
+        ];
+
+        const ticker = document.getElementById("stockTicker");
+        let html = "";
+        stocks.forEach((s) => {
+          const color = s.change >= 0 ? "stock-up" : "stock-down";
+          const icon = s.change >= 0 ? "fa-arrow-up" : "fa-arrow-down";
+          html += `
+                    <div class="ticker-item">
+                        <span class="font-bold mr-2">${s.sym}</span>
+                        <span class="${color}">$${s.price.toFixed(2)}</span>
+                        <span class="${color} text-xs ml-1"><i class="fas ${icon}"></i> ${Math.abs(s.change)}%</span>
+                    </div>
+                `;
+        });
+        ticker.innerHTML = html + html; // Duplicate for seamless loop
+      }
+
+      function initStockChart() {
+        const ctx = document.getElementById("stockChart").getContext("2d");
+
+        // Generate sample data
+        const labels = [];
+        const data = [];
+        let price = 180;
+        for (let i = 0; i < 30; i++) {
+          labels.push(`Day ${i + 1}`);
+          price += (Math.random() - 0.5) * 10;
+          data.push(price);
+        }
+
+        stockChart = new Chart(ctx, {
+          type: "line",
+          data: {
+            labels: labels,
+            datasets: [
+              {
+                label: "Stock Price",
+                data: data,
+                borderColor: "#00f5ff",
+                backgroundColor: "rgba(0, 245, 255, 0.1)",
+                borderWidth: 2,
+                fill: true,
+                tension: 0.4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+            },
+            scales: {
+              x: {
+                grid: { color: "rgba(255,255,255,0.1)" },
+                ticks: { color: "#888" },
+              },
+              y: {
+                grid: { color: "rgba(255,255,255,0.1)" },
+                ticks: { color: "#888" },
+              },
+            },
+          },
+        });
+      }
+
+      function selectStock(symbol) {
+        // Update active button
+        document.querySelectorAll(".stock-btn").forEach((btn) => {
+          btn.classList.remove("neon-btn", "active");
+          btn.classList.add("border", "border-gray-600");
+        });
+        event.target.classList.remove("border", "border-gray-600");
+        event.target.classList.add("neon-btn", "active");
+
+        // Simulate different stock data
+        const stockData = {
+          AAPL: {
+            price: 182.5,
+            change: 2.34,
+            high: 184.2,
+            low: 180.15,
+            vol: "45.2M",
+            wHigh: "$198.23",
+            wLow: "$164.08",
+            cap: "$2.8T",
+            pe: "28.5",
+          },
+          GOOGL: {
+            price: 142.3,
+            change: -0.45,
+            high: 144.5,
+            low: 141.2,
+            vol: "28.5M",
+            wHigh: "$153.78",
+            wLow: "$129.40",
+            cap: "$1.7T",
+            pe: "24.2",
+          },
+          MSFT: {
+            price: 378.9,
+            change: 3.12,
+            high: 381.2,
+            low: 376.5,
+            vol: "22.1M",
+            wHigh: "$420.55",
+            wLow: "$362.90",
+            cap: "$2.8T",
+            pe: "36.8",
+          },
+          TSLA: {
+            price: 245.6,
+            change: -2.3,
+            high: 252.0,
+            low: 242.3,
+            vol: "98.5M",
+            wHigh: "$299.29",
+            wLow: "$152.37",
+            cap: "$780B",
+            pe: "78.5",
+          },
+          NVDA: {
+            price: 875.3,
+            change: 5.45,
+            high: 885.0,
+            low: 868.2,
+            vol: "45.8M",
+            wHigh: "$974.00",
+            wLow: "$460.10",
+            cap: "$2.1T",
+            pe: "72.3",
+          },
+          HUSH: {
+            price: 142.5,
+            change: 5.23,
+            high: 148.9,
+            low: 138.4,
+            vol: "12.4M",
+            wHigh: "$156.00",
+            wLow: "$89.50",
+            cap: "$45B",
+            pe: "45.2",
+          },
+        };
+
+        const data = stockData[symbol];
+        document.getElementById("currentPrice").textContent =
+          "$" + data.price.toFixed(2);
+        document.getElementById("priceChange").textContent =
+          (data.change >= 0 ? "+" : "") +
+          data.change +
+          " (" +
+          ((data.change / data.price) * 100).toFixed(2) +
+          "%)";
+        document.getElementById("priceChange").className =
+          data.change >= 0 ? "text-green-400 text-sm" : "text-red-400 text-sm";
+        document.getElementById("dayHigh").textContent =
+          "$" + data.high.toFixed(2);
+        document.getElementById("dayLow").textContent =
+          "$" + data.low.toFixed(2);
+        document.getElementById("volume").textContent = data.vol;
+        document.getElementById("weekHigh").textContent = data.wHigh;
+        document.getElementById("weekLow").textContent = data.wLow;
+        document.getElementById("marketCap").textContent = data.cap;
+        document.getElementById("peRatio").textContent = data.pe;
+
+        // Update chart with new random data
+        const newData = [];
+        let price = data.price - 20;
+        for (let i = 0; i < 30; i++) {
+          price += (Math.random() - 0.4) * 5;
+          newData.push(price);
+        }
+        stockChart.data.datasets[0].data = newData;
+        stockChart.update();
+
+        // Update comparison
+        updateComparison(symbol);
+      }
+
+      function updateComparison(selectedSymbol) {
+        const comparisons = [
+          {
+            name: "vs S&P 500",
+            value: selectedSymbol === "HUSH" ? "+15.2%" : "+8.5%",
+            trend: "up",
+          },
+          {
+            name: "vs Tech Sector",
+            value: selectedSymbol === "HUSH" ? "+22.8%" : "+12.3%",
+            trend: "up",
+          },
+          {
+            name: "vs Competitors",
+            value: selectedSymbol === "HUSH" ? "+18.5%" : "+5.2%",
+            trend: "up",
+          },
+          {
+            name: "Volatility Index",
+            value: selectedSymbol === "HUSH" ? "Low" : "Medium",
+            trend: "stable",
+          },
+        ];
+
+        const list = document.getElementById("comparisonList");
+        list.innerHTML = comparisons
+          .map(
+            (c) => `
+                <div class="flex justify-between items-center p-3 bg-black/30 rounded-lg">
+                    <span class="text-gray-400">${c.name}</span>
+                    <span class="${c.trend === "up" ? "text-green-400" : "text-cyan-400"} font-bold">
+                        ${c.value} <i class="fas fa-arrow-${c.trend}"></i>
+                    </span>
+                </div>
+            `,
+          )
+          .join("");
+      }
+
+      // KAI Chat Functions
+      function sendKaiMessage() {
+        const input = document.getElementById("kaiInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        const chat = document.getElementById("kaiChat");
+
+        // Add user message
+        chat.innerHTML += `
+                <div class="message user">
+                    <p class="font-semibold text-cyan-400 mb-1">You</p>
+                    <p>${message}</p>
+                </div>
+            `;
+
+        input.value = "";
+        chat.scrollTop = chat.scrollHeight;
+
+        // Generate KAI response
+        setTimeout(() => {
+          const response = generateKaiResponse(message);
+          chat.innerHTML += `
+                    <div class="message ai">
+                        <p class="font-semibold text-purple-400 mb-1">KAI</p>
+                        <p>${response}</p>
+                    </div>
+                `;
+          chat.scrollTop = chat.scrollHeight;
+        }, 1000);
+      }
+
+      function quickAsk(question) {
+        document.getElementById("kaiInput").value = question;
+        sendKaiMessage();
+      }
+
+      function generateKaiResponse(message) {
+        const lower = message.toLowerCase();
+
+        if (
+          lower.includes("different") ||
+          lower.includes("google") ||
+          lower.includes("vs")
+        ) {
+          return "Unlike Google which monetizes user data through advertising, Hushh Technologies operates on a consent-first architecture. While Google tracks behavior across services, Hushh uses Digital DNA to give you cryptographic control over your identity. Our Personal AI Agents work FOR you, not for advertisers. Key difference: You earn from your data with Hushh, rather than being the product.";
+        } else if (
+          lower.includes("digital dna") ||
+          lower.includes("technology")
+        ) {
+          return "Digital DNA is Hushh's proprietary identity protocol. It creates a unique cryptographic hash combining biometric data, behavioral patterns, and consent preferences. Unlike traditional UUIDs, Digital DNA evolves with you - updating as you grant/revoke permissions. It's stored in a zero-knowledge vault, meaning even Hushh cannot access your raw data without your explicit consent via private key.";
+        } else if (
+          lower.includes("consent") ||
+          lower.includes("architecture")
+        ) {
+          return "Hushh's consent architecture uses smart contracts on the Hushh Chain. Every data access request creates an immutable transaction record. You can grant granular permissions: time-bound access, specific data fields only, or monetization terms. The architecture includes automatic revocation, audit trails, and real-time notifications. It's GDPR/CCPA compliant by design, not as an afterthought.";
+        } else if (
+          lower.includes("traditional") ||
+          lower.includes("identity")
+        ) {
+          return "Traditional identity systems (OAuth, SAML) are centralized and siloed. Hushh replaces this with self-sovereign identity (SSI). Instead of Facebook/Google owning your login, you own cryptographic keys. Benefits: No single point of failure, portable across services, privacy-preserving (zero-knowledge proofs), and you can monetize verification instead of platforms doing so.";
+        } else {
+          return "That's an interesting question about our technology stack. Hushh combines blockchain for immutability, edge AI for privacy-preserving computation, and homomorphic encryption for secure data processing. Would you like me to elaborate on our zero-knowledge architecture or how we compare to specific competitors?";
+        }
+      }
+
+      // Global Chat Widget
+      function toggleChat() {
+        document.getElementById("chatWindow").classList.toggle("active");
+      }
+
+      function sendGlobalMessage() {
+        const input = document.getElementById("chatInput");
+        const message = input.value.trim();
+        if (!message) return;
+
+        const chat = document.getElementById("chatMessages");
+        chat.innerHTML += `<div class="message user"><p>${message}</p></div>`;
+        input.value = "";
+        chat.scrollTop = chat.scrollHeight;
+
+        setTimeout(() => {
+          let response =
+            "I'm here to help with your Hushh Sovereignty experience. You can ask about your Digital ID, market data, or technology comparisons.";
+
+          if (
+            message.toLowerCase().includes("id") ||
+            message.toLowerCase().includes("identity")
+          ) {
+            response = hushhId
+              ? `Your Hushh ID is ${hushhId}. You can use this to access your dashboard and verify your identity across the ecosystem.`
+              : "You haven't generated a Hushh ID yet. Go to the Sovereignty section to create your Digital DNA.";
+          } else if (
+            message.toLowerCase().includes("stock") ||
+            message.toLowerCase().includes("market")
+          ) {
+            response =
+              "Check the Markets section for real-time stock data. HUSHH is currently trading at $142.50, up 5.23% today!";
+          } else if (message.toLowerCase().includes("kai")) {
+            response =
+              "KAI is our Knowledge AI assistant in the KAI section. It specializes in technology comparisons and can explain how Hushh differs from Big Tech.";
+          }
+
+          chat.innerHTML += `<div class="message ai"><p>${response}</p></div>`;
+          chat.scrollTop = chat.scrollHeight;
+        }, 800);
+      }
+
+      // Real-time updates
+      setInterval(() => {
+        // Update stock prices randomly
+        const tickerItems = document.querySelectorAll(".ticker-item");
+        tickerItems.forEach((item) => {
+          if (Math.random() > 0.7) {
+            const priceEl = item.querySelector("span:nth-child(2)");
+            const currentPrice = parseFloat(
+              priceEl.textContent.replace("$", ""),
+            );
+            const change = (Math.random() - 0.5) * 2;
+            const newPrice = currentPrice + change;
+            priceEl.textContent = "$" + newPrice.toFixed(2);
+          }
+        });
+      }, 5000);
+    </script>
+  </body>
+</html>
